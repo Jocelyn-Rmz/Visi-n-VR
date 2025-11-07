@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo WebXR • Personaje y Escenario</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+
+  <!-- Fuente limpia y moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Importmap (necesaria para tus páginas de escena; acá no se usa, pero se mantiene) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="home">
+
+  <!-- Fondo decorativo -->
+  <div class="bg">
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-radial"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand">
+      <!-- Pequeño logo SVG -->
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0Z" fill="currentColor" opacity=".12"/>
+        <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Demo WebXR</span>
+    </div>
+    <div class="badge" id="xrBadge">Comprobando WebXR…</div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container">
+    <section class="hero">
+      <h1>Explora tus demos en <span class="grad">VR</span></h1>
+      <p class="sub">
+        Visualiza tu <strong>Personaje (FBX)</strong> y tu <strong>Escenario (GLTF/GLB)</strong>
+       con una experiencia agradable.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="escenario.html">
+          <span class="btn-ico">🏞️</span> Ver Escenario
+        </a>
+        <a class="btn" href="personaje.html">
+          <span class="btn-ico">🕺</span> Ver Personaje
+        </a>
+      </div>
+    </section>
+
+    <!-- Tarjetas -->
+    <section class="grid">
+      <a class="card" href="personaje.html">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 12c4.418 0 8 2.239 8 5v1H4v-1c0-2.761 3.582-5 8-5Z" fill="currentColor"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Personaje (FBX)</h3>
+          <p>Modelo animado con controles suaves (Orbit) y entrada a WebXR. Ideal para revisar rig/animación.</p>
+          <span class="pill">FBX</span>
+        </div>
+      </a>
+
+      <a class="card" href="escenario.html">
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 6h16v12H4z" fill="currentColor" opacity=".18"/><path d="M4 6h16M4 18h16M8 14l3-3 3 3 3-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Escenario (GLTF/GLB)</h3>
+          <p>Carga optimizada con encuadre automático, anti-clip y VR listo para móvil.</p>
+          <span class="pill">GLTF/GLB</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Pasos -->
+    <section class="steps">
+      <h4>¿Cómo usar en el celular?</h4>
+      <ol>
+        <li>Coloca el télefono en horizontal</li>
+        <li>Abre <em>Escenario</em> o <em>Personaje</em></li>
+        <li>Pulsa <strong>Enter VR</strong> y coloca el teléfono en tus gafas.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <footer class="footer">
+    <small>© <span id="y"></span> Tecnm - ITP — Jocelyn Ramírez Pérez</small>
+  </footer>
+
+  <!-- Script pequeño para badge y año -->
+  <script>
+    (async () => {
+      const badge = document.getElementById('xrBadge');
+      if (navigator.xr && await navigator.xr.isSessionSupported?.('immersive-vr')) {
+        badge.textContent = 'WebXR disponible ✅';
+        badge.classList.add('ok');
+      } else {
+        badge.textContent = 'WebXR no disponible ❌';
+        badge.classList.add('warn');
+      }
+      document.getElementById('y').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+:root{
+  --ui-bg: rgba(0,0,0,0.55);
+  --ui-border: rgba(255,255,255,0.18);
+  --ui-gap: 10px;
+}
+html,body{ height:100%; margin:0; background:#0b1020; color:#fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+
+canvas{ display:block; width:100vw !important; height:100vh !important; }
+
+.home{
+  display:grid; place-items:center;
+  background: radial-gradient(1200px 800px at 50% 40%, #18243d 0%, #0b1020 60%);
+}
+.card{
+  width:min(560px, 92vw);
+  background: rgba(255,255,255,0.05);
+  border:1px solid var(--ui-border);
+  border-radius:16px;
+  padding:24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
+.card h1{ margin:0 0 8px; }
+.card .btns{ display:flex; gap:12px; flex-wrap:wrap; margin: 16px 0 8px; }
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:10px;
+  background:#1e90ff; color:#fff; text-decoration:none; font-weight:600;
+}
+.btn.secondary{ background:#2c2f36; border:1px solid var(--ui-border); }
+.note{ opacity:.8; font-size:14px; }
+
+#ui{
+  position:fixed; left:12px; top:12px; z-index:20;
+  display:flex; gap:var(--ui-gap); flex-wrap:wrap; align-items:center;
+  background:var(--ui-bg); border:1px solid var(--ui-border);
+  border-radius:12px; padding:8px 10px;
+}
+#ui .btn{ padding:6px 10px; border-radius:8px; }
+.badge{ padding:4px 8px; border-radius:8px; background:rgba(255,255,255,0.09); border:1px solid var(--ui-border); font-size:12px; }
+.hidden{ display:none !important; }
+/* ====== Variables y base ====== */
+:root{
+  --bg: #0b0f17;
+  --fg: #e9eef7;
+  --muted: #a9b7d1;
+  --card: rgba(255,255,255,0.06);
+  --card-border: rgba(255,255,255,0.14);
+  --accent: #7aa2ff;
+  --accent2: #8a63ff;
+  --ok: #14b88a;
+  --warn: #ff9f5a;
+
+  --radius: 18px;
+  --gap: 18px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ====== Fondos lindos ====== */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg-gradient {
+  position: absolute; inset: -20%;
+  background: radial-gradient(60% 60% at 20% 10%, rgba(122,162,255,.35), transparent 60%),
+              radial-gradient(60% 60% at 90% 30%, rgba(138,99,255,.25), transparent 60%),
+              radial-gradient(60% 60% at 50% 90%, rgba(35,187,146,.18), transparent 60%);
+  filter: blur(40px);
+  animation: float 18s ease-in-out infinite alternate;
+}
+@keyframes float { from{ transform: translateY(-2%);} to{ transform: translateY(2%);} }
+
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 70%);
+  opacity: .35;
+}
+.bg-radial {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 10%, rgba(255,255,255,0.12), transparent 45%),
+              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08), transparent 55%);
+  mix-blend-mode: overlay;
+  opacity: .7;
+}
+
+/* ====== Topbar ====== */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  backdrop-filter: saturate(120%) blur(10px);
+  background: linear-gradient(to bottom, rgba(10,14,22,.65), rgba(10,14,22,.25));
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+.brand svg { color: var(--accent); }
+.badge {
+  font-size: 12.5px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  color: var(--muted);
+}
+.badge.ok   { background: rgba(20,184,138,.15); border-color: rgba(20,184,138,.4); color: #c9ffee; }
+.badge.warn { background: rgba(255,159,90,.15); border-color: rgba(255,159,90,.45); color: #fff2e9; }
+
+/* ====== Layout ====== */
+.container {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 0 18px;
+}
+.hero {
+  text-align: center;
+  padding: 22px;
+  margin-bottom: 10px;
+}
+h1 { font-size: clamp(26px, 4vw, 46px); line-height: 1.05; margin: 0 0 10px; }
+.grad {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub {
+  color: var(--muted);
+  max-width: 760px; margin: 0 auto;
+}
+.cta { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+/* ====== Botones ====== */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 12px; text-decoration: none;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  color: var(--fg); font-weight: 600;
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.28); }
+.btn.primary {
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 8px 26px rgba(122,162,255,.35);
+}
+.btn-ico { font-size: 18px; }
+
+/* ====== Grid de tarjetas ====== */
+.grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+}
+.card, .card.ghost {
+  grid-column: span 12;
+  display: grid; grid-template-columns: 60px 1fr; gap: 14px;
+  align-items: center;
+  padding: 16px; border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  text-decoration: none; color: inherit;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.08); }
+.card-ico { display:flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:14px; background: rgba(255,255,255,.08); color: var(--accent); }
+.card-body h3 { margin: 2px 0 6px; font-size: 18px; }
+.card-body p  { margin: 0; color: var(--muted); }
+.pill {
+  display:inline-block; margin-top:10px; font-size:12px; padding:6px 10px; border-radius:999px;
+  background: rgba(122,162,255,.15); color:#deebff; border:1px solid rgba(122,162,255,.4);
+}
+.pill.outline {
+  background: transparent; color: var(--fg); border: 1px dashed rgba(255,255,255,.35);
+}
+
+/* Responsive cols */
+@media (min-width: 740px){
+  .card       { grid-column: span 6; }
+  .card.ghost { grid-column: span 12; }
+}
+@media (min-width: 980px){
+  .card, .card.ghost { grid-column: span 4; }
+}
+
+/* ====== Steps ====== */
+.steps {
+  margin-top: 34px;
+  padding: 18px 18px 6px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+.steps h4 { margin: 0 0 10px; }
+.steps ol { margin: 0 0 4px 18px; color: var(--muted); }
+.steps li { margin: 6px 0; }
+
+/* ====== Footer ====== */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 26px 16px 40px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: 40px;
+  backdrop-filter: blur(3px);
+}
+/* ====== Layout sin scroll para la Home ====== */
+:root{
+  /* Ajusta si quieres un header/footer más alto */
+  --topbar-h: 56px;
+  --footer-h: 64px;
+}
+
+/* Estructura de página a pantalla completa */
+body.home{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;           /* <- elimina el scroll en Home */
+}
+
+/* Topbar y footer con alturas consistentes */
+.topbar{ min-height: var(--topbar-h); }
+.footer{
+  min-height: var(--footer-h);
+  margin-top: 0;              /* <- quita separación extra arriba del footer */
+}
+
+/* El main ocupa el espacio restante entre topbar y footer */
+.home .container{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;    /* <- centra verticalmente el contenido */
+  gap: 18px;
+  margin: 0 auto;             /* <- sin márgenes verticales grandes */
+  padding: 12px 18px 0;
+  max-width: 1100px;
+}
+
+/* Ajustes de secciones para compactar */
+.hero{ margin: 0; padding: 12px 12px 0; }
+.grid{ margin-top: 12px; }
+.steps{ margin-top: 16px; }
+
+/* Si en algún móvil muy pequeño se corta el contenido,
+   permitimos scroll solo ahí para no romper nada */
+@media (max-height: 560px){
+  body.home{ overflow: auto; }   /* <- re-habilita scroll cuando hace falta */
+  .home .container{ justify-content: flex-start; padding-top: 14px; }
+}
